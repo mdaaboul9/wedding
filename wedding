@@ -1,0 +1,123 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+export default function WeddingRSVP() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    attending: "yes",
+    guests: 1,
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    console.log("RSVP Submitted:", form);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-rose-50 to-white flex items-center justify-center p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="w-full max-w-xl"
+      >
+        <Card className="shadow-xl rounded-2xl">
+          <CardContent className="p-8 space-y-6">
+            <div className="text-center space-y-2">
+              <h1 className="text-3xl font-semibold text-gray-800">
+                You're Invited 💍
+              </h1>
+              <p className="text-gray-600">
+                Join us for our wedding celebration
+              </p>
+              <p className="text-gray-500 text-sm">
+                October 12, 2026 • Dubai, UAE
+              </p>
+            </div>
+
+            {submitted ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center text-green-600 font-medium"
+              >
+                Thank you for your RSVP! We can't wait to celebrate with you ❤️
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <Input
+                  name="name"
+                  placeholder="Full Name"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                />
+
+                <Input
+                  name="email"
+                  type="email"
+                  placeholder="Email Address"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                />
+
+                <div className="space-y-2">
+                  <label className="text-sm text-gray-600">Will you attend?</label>
+                  <select
+                    name="attending"
+                    value={form.attending}
+                    onChange={handleChange}
+                    className="w-full border rounded-xl p-2"
+                  >
+                    <option value="yes">Yes, I will attend</option>
+                    <option value="no">Sorry, I can't make it</option>
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm text-gray-600">Number of Guests</label>
+                  <Input
+                    name="guests"
+                    type="number"
+                    min="1"
+                    max="5"
+                    value={form.guests}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <Textarea
+                  name="message"
+                  placeholder="Leave us a message (optional)"
+                  value={form.message}
+                  onChange={handleChange}
+                />
+
+                <Button
+                  type="submit"
+                  className="w-full rounded-2xl text-base"
+                >
+                  Send RSVP
+                </Button>
+              </form>
+            )}
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
